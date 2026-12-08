@@ -29,7 +29,7 @@ public class Main { // This class handles all of the main functions of an online
         while (true) { // Main shopping loop.
             cost = 0.00;
             for (int i = 0; i < cart.size(); i++) {
-                cost += cart.get(i).getPrice(); // Calculates total cost of items in your cart.
+                cost += cart.get(i).getBasePrice(); // Calculates total cost of items in your cart.
             }
 
             System.out.printf("%nBalance: $%.2f | Items in Cart: %d | Total Cost: $%.2f%n",
@@ -51,7 +51,7 @@ public class Main { // This class handles all of the main functions of an online
                     } else { // Final checkout
                         System.out.println("\n--- Receipt ---");
                         for (Item item : cart) {
-                            System.out.printf("- %s: $%.2f%n", item.getName(), item.getPrice());
+                            System.out.printf("- %s: $%.2f%n", item.getName(), item.getBasePrice());
                         }
                         System.out.printf("Items in Cart: %d | Total Cost: $%.2f%n", cart.size(), cost);
                         System.out.printf("Leftover Balance: $%.2f%n", (balance - cost));
@@ -62,7 +62,7 @@ public class Main { // This class handles all of the main functions of an online
                 System.out.println("\n--- Available Items ---");
                 for (int i = 0; i < store.size(); i++) {
                     Item current = store.get(i);
-                    System.out.printf("%d. %s - $%.2f%n", i + 1, current.getName(), current.getPrice());
+                    System.out.printf("%d. %s - $%.2f%n", i + 1, current.getName(), current.getBasePrice());
                 }
 
                 System.out.print("Enter item number to add to cart (or 0 to skip): ");
