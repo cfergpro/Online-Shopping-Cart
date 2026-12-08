@@ -1,17 +1,32 @@
-public abstract class Item { //This class creates items for the online store.
-    private final String name; double basePrice; //Initializes a name and price for each item to be made.
+public abstract class Item {
+    private String name;
+    private double basePrice;
 
-    public Item(String name, double basePrice) { //Constructs the item using the provided name and price.
-        this.name = name;
-        this.basePrice = basePrice;
+    public Item(String name, double basePrice) {
+        setName(name);
+        setBasePrice(basePrice);
     }
 
-    public String getName() { //Returns the name of the target item.
+    public String getName() {
         return name;
     }
 
-    public double getBasePrice() { //Returns the price of the target item.
+    public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Item name cannot be empty.");
+        }
+        this.name = name;
+    }
+
+    public double getBasePrice() {
         return basePrice;
+    }
+
+    public void setBasePrice(double basePrice) {
+        if (basePrice < 0) {
+            throw new IllegalArgumentException("Base price cannot be negative.");
+        }
+        this.basePrice = basePrice;
     }
 
     public abstract double calculateFinalPrice();
