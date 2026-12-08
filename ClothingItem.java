@@ -1,4 +1,3 @@
-
 public class ClothingItem extends Item {
 
     private String department;
