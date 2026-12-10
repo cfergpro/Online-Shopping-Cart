@@ -5,4 +5,6 @@ Screenshot: <img width="855" height="848" alt="image" src="https://github.com/us
 
 Design Decisions: We chose to start with a Main runner class to test early versions. Then, we switched to an Item parent class and other subclasses to help integrate JavaFX.
 
-Demo Video:
+Demo Video: attached in slides
+
+
