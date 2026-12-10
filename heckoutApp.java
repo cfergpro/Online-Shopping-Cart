@@ -88,7 +88,7 @@ public class CheckoutApp extends Application {
             if (money < total) {
                 messageLabel.setText("WOW you're broke!! Next time check your wallet before buying anything!");
             } else {
-                messageLabel.setText("Oh, you're rich damn! Receipt printed in Console!");
+                messageLabel.setText("Oh, you're rich! Receipt printed in Console!");
                 System.out.println(cart.generateReceiptAndSave());
                 cart.clearCart();
                 walletBox.clear();
